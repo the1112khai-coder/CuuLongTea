@@ -1,0 +1,17 @@
+﻿@{ ViewBag.Title="Trang chủ"; }
+<section class="river-hero"><div class="river-copy">
+<h1>Chín dòng phù sa,<br/>một vị trà thương.</h1>
+<p>Từ vị trà đậm đến chút sữa béo thơm,<br/>mỗi ly mang một chút miền Tây.</p>
+<div><a class="btn" href="/Home/About">Chuyện quán →</a> <a class="btn ghost" href="/Home/Menu">Xem thực đơn</a></div></div></section>
+<section class="notes"><div class="wrap">
+<div class="chapter"><p class="label">Những nền trà</p><h2>Chọn nền trà bạn thích</h2></div>
+<div class="leaves">
+<a href="/Home/Menu?taste=1"><span>01</span><h3>Trà đậm</h3><p>Hồng trà rõ vị, ô long thơm hoa. Một chút sữa làm dịu vị chát đầu lưỡi.</p></a>
+<a href="/Home/Menu?taste=2"><span>02</span><h3>Hương rang</h3><p>Gạo, mè đen và hạt dẻ mang đến vị bùi, thơm lâu sau mỗi ngụm.</p></a>
+<a href="/Home/Menu?taste=3"><span>03</span><h3>Mật &amp; kem</h3><p>Mật ong ngọt dịu hoặc kem trứng béo mịn. Ở đây còn có cả trà không sữa.</p></a>
+</div></div></section>
+<section class="wrap story"><img loading="lazy" src="/Content/images/chuyen.jpg" alt="Rót trà bên cửa sổ"/>
+<div><p class="label">Đặt lại</p><h2>Gọi lại món mình thương</h2>
+<p>Mở một hóa đơn cũ để xem giá của từng ly hôm nay. Khi đã ưng, bạn có thể đưa cả đơn vào giỏ rồi chỉnh số ly.</p>
+<a href="/Orders/Familiar" class="under arrow">Xem đơn cũ</a></div></section>
+<section class="wrap help section"><h2>Chuyện đặt trà</h2>@Html.Partial("_Questions")<a href="/Home/Faq" class="under arrow">Tất cả câu hỏi</a></section>

@@ -1,0 +1,35 @@
+﻿@model MenuPage
+@{ var grouped = Request.QueryString["group"]=="1"; ViewBag.Title=grouped?"Đặt nhóm":"Thực đơn"; }
+<section class="wrap menu section">
+<div class="menu-cover"><div class="menu-title"><h1>@ViewBag.Title</h1><a class="under arrow" href="@Url.Action("Index","Cart")">Xem giỏ hàng</a></div><div class="menu-still" aria-hidden="true"></div></div>
+@if(Request.QueryString["group"]=="1"){<p class="group-tip">Đặt chung một đơn. Mở từng món, chọn cách pha và ghi tên người uống trên ly.</p>}
+<div class="tools">
+  <div class="filters" aria-label="Nhóm món">
+    <a aria-current="@(!Model.TasteId.HasValue ? "true" : "false")" class="@(Model.TasteId.HasValue?"":"chosen")" href="@Url.Action("Menu",new {group=Request.QueryString["group"],sort=Request.QueryString["sort"],q=Model.Query})">Tất cả</a>
+    @foreach(var t in Model.Tastes){<a aria-current="@(Model.TasteId==t.Id ? "true" : "false")" class="@(Model.TasteId==t.Id?"chosen":"")" href="@Url.Action("Menu",new {taste=t.Id,group=Request.QueryString["group"],sort=Request.QueryString["sort"],q=Model.Query})">@t.Name</a>}
+  </div>
+  <form role="search" method="get" action="@Url.Action("Menu")">
+    @if(grouped){<input type="hidden" name="group" value="1" />}
+    <input type="hidden" name="sort" value="@Request.QueryString["sort"]" />
+    @if(Model.TasteId.HasValue){<input type="hidden" name="taste" value="@Model.TasteId" />}
+    <input type="search" name="q" maxlength="100" value="@Model.Query" placeholder="Tìm tên món" aria-label="Tìm theo tên món" />
+    <button aria-label="Tìm kiếm"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+  </form>
+</div>
+<form method="get" class="sorting">
+@if(grouped){<input type="hidden" name="group" value="1" />}
+<input type="hidden" name="q" value="@Model.Query"/><input type="hidden" name="taste" value="@Model.TasteId"/>
+<label>Sắp xếp <select name="sort"><option value="">Theo thực đơn</option>
+<option value="up" selected="@(Request["sort"]=="up")">Giá tăng dần</option>
+<option value="down" selected="@(Request["sort"]=="down")">Giá giảm dần</option></select></label>
+<button class="under">Áp dụng</button></form>
+<div class="result" role="status">@Model.Drinks.Count món
+@if(Model.TasteId.HasValue || !string.IsNullOrEmpty(Model.Query)){<a class="under" href="@Url.Action("Menu")">Xóa lọc</a>}</div>
+@if(Model.Drinks.Count==0){<div class="empty"><h2>Chưa tìm thấy món phù hợp</h2><p>Thử tìm theo tên ngắn hơn hoặc xem lại cả ba nhóm vị.</p><a class="btn" href="@Url.Action("Menu")">Xem tất cả</a></div>}
+<div class="grid">
+@foreach(var drink in Model.Drinks){
+@Html.Partial("_Drink",drink)
+}
+</div>
+</section>
+

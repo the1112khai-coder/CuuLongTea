@@ -1,0 +1,9 @@
+﻿@model Drink
+<article class="pick" data-id="@Model.Id">
+  <a class="product" href="@Url.Action("Details",new{id=Model.Id,group=Request.QueryString["group"]})">
+    <div class="shot"><img src="/Content/images/@Model.Photo" alt="@Model.Name" loading="lazy" /></div>
+    <h2>@Model.Name</h2>
+    <div class="prices"><strong>@Display.Money(Model.Price)</strong><span class="arrow">Xem món</span></div>
+  </a>
+  
+</article>
