@@ -1,0 +1,21 @@
+﻿@model List<CuuLongTea.Models.Order>
+@{ ViewBag.Title = "Đơn của tôi"; }
+<section class="wrap narrow section">
+    <div class="line"><p>Chào @ViewBag.Name!</p>
+        <form method="post" action="@Url.Action("Logout","Account")">@Html.AntiForgeryToken()<button class="under">Đăng xuất</button></form>
+    </div>
+    <h1>Đơn của tôi</h1>
+    @if (Model.Count == 0) {
+        <p>Bạn chưa đặt món nào. Hóa đơn sẽ nằm ở đây sau khi bạn thanh toán.</p>
+        <a href="@Url.Action("Menu","Home")" class="btn arrow">Xem thực đơn</a>
+    } else {
+        <p>Tổng đã thanh toán · @(string.Format("{0:N0} đ", (long)ViewBag.TotalSpent))</p>
+        foreach (var order in Model) {
+            <a class="line bill" href="@Url.Action("Receipt",new {id=order.Id})">
+                <div><b>Hóa đơn #@order.Id</b><small>@order.LocalTime</small></div>
+                <strong class="arrow">@Display.Money(order.Total)</strong>
+            </a>
+            <a class="under again" href="@Url.Action("Reorder", new { id=order.Id })">Đặt lại đơn #@order.Id</a>
+        }
+    }
+</section>

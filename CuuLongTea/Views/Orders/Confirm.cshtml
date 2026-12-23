@@ -1,0 +1,22 @@
+﻿@model Cart
+@{ ViewBag.Title = "Xác nhận đơn"; }
+<section class="wrap narrow section">
+    <p class="label">Thanh toán mô phỏng</p>
+    <h1>Xác nhận đơn</h1>
+    <p>Bạn kiểm tra lại món và số ly trước khi xác nhận nhé. Giao dịch này không trừ tiền.</p>
+    @foreach (var line in Model.Items) {
+        <div class="line bill">
+            <div><b>@line.Name</b>
+                <small>@line.Quantity ly × @Display.Money(line.UnitPrice)</small>
+            </div>
+            <strong>@Display.Money(line.Amount)</strong>
+        </div>
+    }
+    <div class="line total">Tổng tiền <strong>@Display.Money(Model.Total)</strong></div>
+    <form method="post" action="@Url.Action("Pay")" id="payment">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="requestId" value="@Model.RequestId" />
+        <button class="btn wide">Xác nhận thanh toán</button>
+    </form>
+    <a class="under centered" href="@Url.Action("Index","Cart")">Chỉnh sửa giỏ hàng</a>
+</section>

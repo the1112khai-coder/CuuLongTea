@@ -1,0 +1,23 @@
+﻿@model List<CuuLongTea.Models.Order>
+@{ViewBag.Title="Ly quen";}
+<section class="wrap section narrow familiar">
+<p class="label">Cửu Long Tea · Những lần ghé trước</p>
+<h1>Ly quen</h1>
+<p>Chọn một đơn cũ để xem giá hôm nay. Bạn có thể đổi số ly trong giỏ trước khi thanh toán.</p>
+@if(!Request.IsAuthenticated){
+<a class="btn" href="@Url.Action("Login","Account",new {returnUrl=Url.Action("Familiar")})">Đăng nhập để xem đơn</a>
+}else if(Model.Count==0){
+<p>Bạn chưa đặt món nào. Sau lần thanh toán đầu tiên, đơn của bạn sẽ xuất hiện ở đây.</p>
+<a class="btn" href="@Url.Action("Menu","Home")">Xem thực đơn</a>
+}else{
+foreach(var o in Model){
+<article class="entry">
+<p class="label">Đơn #@o.Id · @o.LocalTime</p>
+<h2>@string.Join(", ", o.Lines.OrderBy(l=>l.Id).Select(l=>l.Quantity+" × "+l.DrinkName))</h2>
+<p>Đã thanh toán @Display.Money(o.Total)</p>
+<a class="btn" href="@Url.Action("Reorder",new{id=o.Id})">Đặt lại</a>
+<a class="under" href="@Url.Action("Receipt",new{id=o.Id})">Xem hóa đơn</a>
+</article>
+}
+}
+</section>

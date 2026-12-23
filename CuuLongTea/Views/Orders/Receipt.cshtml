@@ -1,0 +1,19 @@
+﻿@model Order
+@{ ViewBag.Title = "Hóa đơn #" + Model.Id; }
+<section class="wrap narrow section">
+    <p class="label">Đã thanh toán · Mô phỏng</p>
+    <h1>Hóa đơn #@Model.Id</h1>
+    <p>@Model.LocalTime · Cảm ơn bạn đã chọn Cửu Long Tea.</p>
+    @foreach (var line in Model.Lines.OrderBy(l=>l.Id)) {
+        <div class="line bill">
+            <div><b>@line.DrinkName</b>
+                <small>@line.Quantity ly × @Display.Money(line.UnitPrice)</small>
+            </div>
+            <strong>@Display.Money(line.Amount)</strong>
+        </div>
+    }
+    <div class="line total">Tổng thanh toán <strong>@Display.Money(Model.Total)</strong></div>
+    <a class="btn" href="@Url.Action("History")">Đơn của tôi</a>
+    <a class="under again" href="@Url.Action("Reorder",new { id=Model.Id })">Đặt lại</a>
+    <a class="under" href="@Url.Action("Menu","Home")">Về thực đơn</a>
+</section>

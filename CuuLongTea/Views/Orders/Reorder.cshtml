@@ -1,0 +1,26 @@
+﻿@model Order
+@{ViewBag.Title="Xem lại đơn";var preview=ViewBag.Preview as Cart;var bag=(Cart)ViewBag.Bag;}
+<section class="wrap narrow section familiar">
+<p class="label">Ly quen · Đơn #@Model.Id</p>
+<h1>Xem lại đơn</h1>
+@if(TempData["Review"]!=null){<p role="alert">@TempData["Review"]</p>}
+@if(preview==null){
+<p>Đơn này có món đã ngừng bán. Giỏ hiện tại vẫn được giữ nguyên.</p>
+<a class="btn" href="@Url.Action("Menu","Home")">Chọn món khác</a>
+}else{
+foreach(var i in preview.Items){
+var line=Model.Lines.Single(l=>l.DrinkId==i.DrinkId && l.Cup==i.Cup);
+<div class="entry"><h2>@i.Name × @i.Quantity</h2>
+<p>Giá cũ @Display.Money(line.UnitPrice)/ly · Hôm nay @Display.Money(i.UnitPrice)/ly</p></div>
+}
+<p>Hóa đơn cũ · @Display.Money(Model.Total)</p>
+<div class="line total">Giỏ mới <strong>@Display.Money(preview.Total)</strong></div>
+if(bag.Count>0){<p>Giỏ hiện có @bag.Count ly (@Display.Money(bag.Total)). Xác nhận sẽ thay toàn bộ món trong giỏ.</p>}
+<form method="post" action="@Url.Action("Replace")">
+@Html.AntiForgeryToken()
+<input type="hidden" name="id" value="@Model.Id" />
+<input type="hidden" name="revision" value="@ViewBag.Revision" />
+<button class="btn">@(bag.Count>0?"Thay giỏ hiện tại":"Thêm vào giỏ")</button>
+<a class="under cancel" href="@Url.Action("Index","Cart")">Hủy</a></form>
+}
+</section>
