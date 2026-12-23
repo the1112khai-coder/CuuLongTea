@@ -1,0 +1,20 @@
+﻿@model LoginInput
+@{ ViewBag.Title = "Đăng nhập"; }
+<section class="wrap auth">
+    <img src="@Url.Content("~/Content/images/chuyen.jpg")" alt="Rót trà bên cửa sổ" />
+    <div>
+        <p class="label">Cửu Long Tea</p>
+        <h1>Đăng nhập</h1>
+        <form method="post" action="@Url.Action("Login")">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            @Html.ValidationSummary(true)
+            <label>Email @Html.TextBoxFor(m=>m.Email,new { type="email",required="required",autocomplete="email",maxlength=254 })</label>
+            @Html.ValidationMessageFor(m=>m.Email)
+            <label>Mật khẩu <input name="Password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+            @Html.ValidationMessageFor(m=>m.Password)
+            <button class="btn wide">Đăng nhập</button>
+        </form>
+        <p>Chưa có tài khoản? <a class="under" href="@Url.Action("Register", new {returnUrl=ViewBag.ReturnUrl})">Đăng ký</a></p>
+    </div>
+</section>

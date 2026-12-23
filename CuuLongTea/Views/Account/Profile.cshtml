@@ -1,0 +1,31 @@
+﻿@model Customer
+@{ ViewBag.Title = "Tài khoản"; }
+<section class="wrap narrow section">
+    <p class="label">Tài khoản của tôi</p>
+    <h1>Chào @Model.FullName!</h1>
+    <p>@Model.Email</p>
+    <div class="line profile">
+        <a class="btn arrow" href="@Url.Action("History","Orders")">Đơn của tôi</a>
+        <form method="post" action="@Url.Action("Logout")">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="under">Đăng xuất</button>
+        </form>
+    </div>
+    <p>Trong mục Đơn của tôi, chọn một đơn để xem lại hóa đơn và các món đã đặt.</p>
+<h2>Món yêu thích</h2>
+@foreach(var drink in (System.Collections.Generic.List<Drink>)ViewBag.Saved){
+<form class="line" action="/Account/SaveDrink" method="post">
+@Html.AntiForgeryToken()
+<input type="hidden" name="remove" value="true" />
+<a href="/Home/Details/@drink.Id">@drink.Name</a><button class="under" name="id" value="@drink.Id">Bỏ lưu</button></form>
+}
+<a class="under" href="/Home/Menu">Chọn món từ thực đơn</a>
+<h2>Cập nhật tài khoản</h2>
+<p role="status">@TempData["Result"]</p>
+<form class="cup-options" action="/Account/UpdateProfile" method="post">
+@Html.AntiForgeryToken()
+<label style="grid-column:1/-1">Họ tên<input required maxlength="80" name="fullName" value="@Model.FullName" /></label>
+<label>Mật khẩu hiện tại<input type="password" name="currentPassword" autocomplete="current-password" /></label>
+<label>Mật khẩu mới<input type="password" name="newPassword" placeholder="Bỏ trống nếu giữ nguyên" autocomplete="new-password" minlength="8" maxlength="128" /></label>
+<button class="btn">Lưu thay đổi</button></form>
+</section>
