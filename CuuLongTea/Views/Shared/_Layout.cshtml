@@ -1,0 +1,61 @@
+﻿@{
+    var action = (string)ViewContext.RouteData.Values["action"];
+    var controller = (string)ViewContext.RouteData.Values["controller"];
+    var active = controller == "Home" || controller == "Orders" ? action : "";
+    var bag = (Cart)ViewBag.Bag;
+    var cartUrl = Url.Action("Index","Cart");
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title · Cửu Long Tea</title>
+    <meta name="description" content="Khám phá trà sữa Cửu Long Tea với trà đậm, hương rang và mật ong." />
+    <link rel="icon" href="@Url.Content("~/Content/cuu-long.svg")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css")" />
+    <script defer src="@Url.Content("~/Scripts/shop.js")"></script>
+</head>
+<body class="@(controller=="Home" && action=="Index"?"landing":"inner")">
+    <a class="skip" href="#main">Đến nội dung</a>
+    <header class="top">
+        <div class="wrap head">
+            <a class="logo" href="@Url.Content("~/")"><img src="@Url.Content("~/Content/cuu-long.svg")" alt="" />Cửu Long Tea</a>
+            <nav aria-label="Điều hướng chính">
+                <a class="@(active=="Index"?"here":"")" href="@Url.Content("~/")">Trang chủ</a>
+                <a class="@(active=="About"?"here":"")" href="@Url.Action("About","Home")">Chuyện quán</a>
+                <a class="@((active=="Menu" || active=="Details") && Request.QueryString["group"]!="1"?"here":"")" href="@Url.Action("Menu","Home")">Thực đơn</a>
+                <a class="@(Request.QueryString["group"]=="1"?"here":"")" href="@Url.Action("Menu","Home",new { group=1 })">Đặt nhóm</a>
+            </nav>
+            <div class="user">
+                @if (Request.IsAuthenticated) {
+                    <a href="@Url.Action("Profile","Account")">Tài khoản</a>
+                } else {
+                    <a href="@Url.Action("Login","Account")">Đăng nhập</a>
+                }
+                <a class="btn open-bag" href="@cartUrl" data-panel="@Url.Action("Panel","Cart")">
+                    <span class="bag-icon" aria-hidden="true"></span>Giỏ (<span id="count">@bag.Count</span>)
+                </a>
+            </div>
+        </div>
+    </header>
+    <main id="main">@RenderBody()</main>
+    <footer class="wrap foot">
+        <a class="logo" href="@Url.Content("~/")"><img src="@Url.Content("~/Content/cuu-long.svg")" alt="" />Cửu Long Tea</a>
+        <div>
+            <a href="@Url.Action("About","Home")">Chuyện quán</a>
+            <a href="@Url.Action("Menu","Home")">Thực đơn</a>
+            <a href="@Url.Action("Faq","Home")">Hỏi đáp</a>
+            @if (Request.IsAuthenticated) { <a href="@Url.Action("History","Orders")">Đơn của tôi</a> }
+            <a href="@Url.Action("Menu","Home",new { group=1 })">Đặt nhóm</a>
+            <a href="@cartUrl">Xem giỏ hàng</a>
+        </div>
+    </footer>
+    <dialog id="drawer" aria-labelledby="drawer-title">
+        <div class="drawer-head"><h2 id="drawer-title">Giỏ hàng</h2><button type="button" aria-label="Đóng giỏ hàng" id="close">×</button></div>
+        <div id="panel"></div>
+        <a class="under" href="@cartUrl">Xem trang giỏ hàng</a>
+    </dialog>
+    <div role="status" id="notice"></div>
+</body>
+</html>

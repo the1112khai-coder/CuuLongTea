@@ -1,0 +1,42 @@
+﻿@model Cart
+<div class="bag-body" data-count="@Model.Count">
+    @if (TempData["Warning"] != null) { <p role="alert" class="warning">@TempData["Warning"]</p> }
+    @if (Model.Count == 0) {
+        <div class="empty">
+            <img alt="" src="@Url.Content("~/Content/cuu-long.svg")" width="76" />
+            <h3>Giỏ của bạn đang trống</h3>
+            <p>Ghé thực đơn để chọn ly đầu tiên nhé.</p>
+            <a class="btn arrow" href="@Url.Action("Menu","Home")">Xem thực đơn</a>
+        </div>
+    } else {
+        foreach (var line in Model.Items) {
+            <form class="cart-action cart-row" method="post" action="@Url.Action("Change","Cart")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@line.RowId" />
+                <img src="@Url.Content("~/Content/images/"+line.Photo)" alt="" />
+                <div class="line-info">
+                    <a href="@Url.Action("Details","Home",new {id=line.DrinkId})"><b>@line.Name</b></a>
+                    <small>@Display.Money(line.UnitPrice) / ly</small>
+                </div>
+                <strong>@Display.Money(line.Amount)</strong>
+                <div class="step">
+                    <button type="submit" name="quantity" value="@(line.Quantity-1)" disabled="@(line.Quantity <= 1)" aria-label="Giảm một ly @line.Name">−</button>
+                    <span>@line.Quantity</span>
+                    <button type="submit" name="quantity" value="@(line.Quantity+1)" disabled="@(line.Quantity >= 99)" aria-label="Thêm một ly @line.Name">+</button>
+                </div>
+                <button class="remove under" name="quantity" value="0" type="submit">Gỡ món</button>
+            </form>
+        }
+        if(Model.Items.Any(i => i.Guest != "")) {
+            <h3>Tiền từng người</h3>
+            foreach(var share in Model.Items.GroupBy(i => i.Guest)){
+                <div class="line"><span>@(share.Key == "" ? "Ly chưa ghi tên" : share.Key)</span>
+                <strong>@Display.Money(share.Sum(i => i.Amount))</strong></div>
+            }
+            <a class="under" href="/Home/Menu?group=1">Thêm ly cho bạn</a>
+        }
+        <div class="line total" aria-live="polite">Tổng tiền <strong>@Display.Money(Model.Total)</strong></div>
+        <a class="btn wide arrow" href="@Url.Action("Confirm","Orders")">Thanh toán</a>
+        <a class="under centered" href="@Url.Action("Menu","Home")">Chọn thêm món</a>
+    }
+</div>

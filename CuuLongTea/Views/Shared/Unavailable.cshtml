@@ -1,0 +1,13 @@
+﻿@{ ViewBag.Title = "Không tìm thấy nội dung"; }
+<section class="wrap narrow section">
+    <p class="label">Cửu Long Tea</p>
+    @if ((string)ViewContext.RouteData.Values["controller"] == "Orders") {
+        <h1>Không tìm thấy hóa đơn</h1>
+        <p>Vui lòng mở hóa đơn từ lịch sử của tài khoản đã đặt món.</p>
+        <a class="btn arrow" href="@Url.Action("History","Orders")">Đơn của tôi</a>
+    } else {
+        <h1>Không tìm thấy món</h1>
+        <p>Bạn có thể chọn một món khác trong thực đơn hiện tại.</p>
+        <a class="btn arrow" href="@Url.Action("Menu","Home")">Xem thực đơn</a>
+    }
+</section>
