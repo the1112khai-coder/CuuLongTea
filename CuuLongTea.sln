@@ -1,0 +1,24 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CuuLongTea", "CuuLongTea\CuuLongTea.csproj", "{6051B99E-72DE-462B-AF94-31DA746A0B05}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Cài đặt", "Cài đặt", "{5EBF8F48-52D9-4248-9C8D-00122AB53444}"
+	ProjectSection(SolutionItems) = preProject
+		README.md = README.md
+		Database\2400008572.sql = Database\2400008572.sql
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6051B99E-72DE-462B-AF94-31DA746A0B05}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6051B99E-72DE-462B-AF94-31DA746A0B05}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6051B99E-72DE-462B-AF94-31DA746A0B05}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6051B99E-72DE-462B-AF94-31DA746A0B05}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
